@@ -33,9 +33,18 @@ def get_events(db=Depends(get_db), region: str | None = None, category: str | No
         s = f"%{search.lower()}%"
         params.extend([s, s])
 
-    sql += " ORDER BY d.event_date"
     rows = db.execute(sql, params).fetchall()
-    return rows_to_events(rows)
+    events = rows_to_events(rows)
+
+    if search:
+        s = search.lower()
+        events = [
+            e for e in events
+            if s in e["title"].lower() or s in e["description"].lower()
+        ]
+
+    return events
+
 
 @event.get("/{event_id}", response_model=EventDetailOut)
 def get_event(event_id: int, db=Depends(get_db)):
