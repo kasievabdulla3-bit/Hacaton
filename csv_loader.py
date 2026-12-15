@@ -16,6 +16,7 @@ def csv_loader(path: str, path_date: str):
                         "category": row["category"].strip(),
                         "region": row["region"].strip(),
                         "duration": row["duration"].strip(),
+                        "image": row["image"].strip(),
                     }
 
                     db.execute("""INSERT INTO events (title, description, price, category, region, duration)
