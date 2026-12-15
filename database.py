@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS bookings (
 """
 
 
-def init_db(path: str):
+def init_db():
     db = sqlite3.connect(DB_PATH)
     db.executescript(SCHEMAS_SQL)
     db.commit()
