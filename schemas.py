@@ -10,6 +10,7 @@ class EventOut(BaseModel):
     price: int
     region: str
     category: str
+    image: str
     event_date_id: int
     event_date: datetime
     max_booking: int

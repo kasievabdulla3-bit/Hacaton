@@ -17,6 +17,11 @@ def get_events(db=Depends(get_db), region: str | None = None, category: str | No
     """
     params = []
 
+    if category == "Природа":
+        category = "mount"
+    if category == "Города":
+        category = "city"
+
     if category:
         sql += " AND e.category = ?"
         params.append(category)
