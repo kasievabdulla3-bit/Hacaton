@@ -17,6 +17,7 @@ export default function Content() {
     setSide(panelSide);
     setIsOpen(true);
   };
+
   const handleDefault = () => {
     setBg(defaultImg);
     setIsOpen(false);
@@ -24,8 +25,11 @@ export default function Content() {
 
   return (
     <div className="main-content">
-      <div className="main-img" style={{ backgroundImage: `url(${bg})` }}>
-        <span className="main-text">
+      <div
+        className={`main-img ${isOpen ? `shift-${side}` : ""}`}
+        style={{ backgroundImage: `url(${bg})` }}
+      >
+        <div className="main-text">
           <h1>CaucasusTrails</h1>
           <p>Твой путь к настоящему Кавказу.</p>
           <div className="btns">
@@ -45,19 +49,18 @@ export default function Content() {
               Города
             </button>
           </div>
-        </span>
+        </div>
       </div>
 
       {isOpen && (
         <aside key={side} className={`side-panel ${side}`}>
-         <div className="group-b">
+          <div className="group-b">
             <button className="close-btn" onClick={() => setIsOpen(false)}>
-            ✕
-          </button>
-          <h2>{category}</h2>
+              ✕
+            </button>
+            <h2>{category}</h2>
+          </div>
 
-         </div>
-          
           <p>{category}</p>
         </aside>
       )}
