@@ -1,28 +1,18 @@
-import { Route, Routes, Link } from "react-router-dom";
-import React from "react";
-import About from "./components/About/About.js";
-import Content from "./components/Content/Content.js";
+import { BrowserRouter , Route , Routes } from 'react-router-dom';
 
+import './App.css';
+import Header from './components/Header/Header';
+import Content from './components/Content/Content';
+import About from './components/About/About';
 function App() {
   return (
-    <div className="App">
-      <header>
-        <div className="logo-h">Caucaus</div>
-        <div className="nav">
-          <Link to="/content">Home</Link>
-          <Link to="/popular">Popular</Link>
-        </div>
-       
-      </header>
-       <main>
-          <Routes>
-            <Route path="/content" element={<Content />} />
-            <Route path="/about" element={<About />} />
-
-          </Routes>
-        </main>
-        <Content />
-    </div>
+    <BrowserRouter>
+    <Header />
+        <Routes>
+          <Route path="/site" element={<Content />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
+    </BrowserRouter>
   );
 }
 
