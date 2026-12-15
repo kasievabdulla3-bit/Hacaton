@@ -9,15 +9,15 @@ CREATE TABLE IF NOT EXISTS events (
     description TEXT DEFAULT '',
     price INTEGER NOT NULL,
     region TEXT NOT NULL,
-    duration TIME DEFAULT '01:00:00',
-)
+    duration TIME DEFAULT '01:00:00'
+);
 
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
     password TEXT NOT NULL,
-    call_number TEXT NOT NULL,
-)
+    call_number TEXT NOT NULL
+);
 
 
 CREATE TABLE IF NOT EXISTS event_dates (
@@ -25,16 +25,16 @@ CREATE TABLE IF NOT EXISTS event_dates (
     event_id INTEGER NOT NULL REFERENCES events(id),
     event_date TIMESTAMP NOT NULL,
     max_booking INTEGER NOT NULL,
-    booked INTEGER DEFAULT 0,
-)
+    booked INTEGER DEFAULT 0
+);
 
 
 CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER PRIMARY KEY,
     event_date_id INTEGER NOT NULL REFERENCES  event_dates(id),
-    user_id INTEGER NOT NULL,
-    status TEXT NOT NULL,
-)
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    status TEXT NOT NULL
+);
 """
 
 
@@ -48,9 +48,15 @@ def init_db():
 
 
 def get_db():
-    db = sqlite3.connect(DB_PATH)
+    db = sqlite3.connect(DB_PATH, check_same_thread=False)
     db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON;")
     try:
         yield db
     finally:
-        db.close
+        db.close()
+
+
+
+if __name__ == "__main__":
+    init_db()
