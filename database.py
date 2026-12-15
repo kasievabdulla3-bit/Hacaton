@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS events (
     title TEXT NOT NULL,
     description TEXT DEFAULT '',
     price INTEGER NOT NULL,
+    category TEXT DEFAULT 'other',
     region TEXT NOT NULL,
     duration TIME DEFAULT '01:00:00'
 );
