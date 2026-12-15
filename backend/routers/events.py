@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from database import get_db
-from schemas import EventOut
+from schema import EventOut
 
 event = APIRouter(prefix="/api/events", tags=["events"])
 
