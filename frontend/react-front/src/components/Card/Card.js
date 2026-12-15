@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "./card.css";
-const FALLBACK_IMG =
-  "https://unsplash.com";
+import fallbackImg from "../Content/images/mountain.jpg"; // Локальная картинка из вашего проекта
 
 export default function Card({
   image,
@@ -21,7 +20,7 @@ export default function Card({
     : [];
 
   const [selectedDate, setSelectedDate] = useState(availableDates[0] || "");
-  const [imgSrc, setImgSrc] = useState(image || FALLBACK_IMG);
+  const [imgSrc, setImgSrc] = useState(image || fallbackImg);
 
   const isSoldOut = Number(seatsLeft) <= 0;
   const isLowSeats = !isSoldOut && Number(seatsLeft) <= 3;
@@ -35,16 +34,17 @@ export default function Card({
   return (
     <article className="tour-card">
       <div className="card-media">
-        <img
-          src={imgSrc}
-          alt={title}
-          className="card-img"
-          onError={() => {
-            if (imgSrc !== FALLBACK_IMG) {
-              setImgSrc(FALLBACK_IMG);
-            }
-          }}
-        />
+       <img
+  src={imgSrc}
+  alt={title}
+  className="card-img"
+  onError={() => {
+    if (imgSrc !== fallbackImg) {
+      setImgSrc(fallbackImg);
+    }
+  }}
+/>
+
         <span className="card-region">{region}</span>
         <span
           className={`card-seats ${

@@ -7,6 +7,7 @@ export default function Header() {
   const location = useLocation();
   const [user, setUser] = useState(null);
 
+  // Проверяем авторизацию при загрузке и при смене страницы
   useEffect(() => {
     try {
       const savedUser = localStorage.getItem("user");
@@ -32,7 +33,7 @@ export default function Header() {
 
       {user ? (
         <div className="profile-box">
-          <div className="ex profile-btn">
+          <div className="ex profile-btn" >
             <span className="profile-avatar">
               {(user.name || user.call_number || "П")[0].toUpperCase()}
             </span>
@@ -49,7 +50,7 @@ export default function Header() {
           </button>
         </div>
       ) : (
-        <div className="ex">
+        <div className="ex" onClick={() => navigate("/login")}>
           <p>Вход</p>
         </div>
       )}
