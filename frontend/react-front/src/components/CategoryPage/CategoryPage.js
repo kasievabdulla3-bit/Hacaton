@@ -94,7 +94,9 @@ export default function CategoryPage({ category = "Все маршруты" }) {
       } catch (err) {
         if (isMounted) {
           console.error(err);
-          setError("Не удалось загрузить туры. Проверьте подключение к серверу.");
+          setError(
+            "Не удалось загрузить туры. Проверьте подключение к серверу.",
+          );
         }
       } finally {
         if (isMounted) {
@@ -102,7 +104,6 @@ export default function CategoryPage({ category = "Все маршруты" }) {
         }
       }
     };
-
     fetchTours();
 
     return () => {
@@ -161,13 +162,23 @@ export default function CategoryPage({ category = "Все маршруты" }) {
                   seatsLeft={defaultSeats}
                   price={`${Number(tour.price).toLocaleString("ru-RU")} ₽`}
                   onBook={({ selectedDate }) => {
-                    const chosen = tour.datesList.find(
-                      (d) => d.label === selectedDate
+                    const savedUser = JSON.parse(
+                      localStorage.getItem("user") || "null",
                     );
-                    console.log("Данные для POST /api/bookings:", {
-                      event_date_id: chosen?.event_date_id,
-                      tour_title: tour.title,
-                      selectedDate,
+
+                    if (!savedUser) {
+                      navigate("/login");
+                      return;
+                    }
+
+                    const chosen = tour.datesList.find(
+                      (d) => d.label === selectedDate,
+                    );
+                    navigate("/booking", {
+                      state: {
+                        tourId: tour.id,
+                        eventDateId: chosen?.event_date_id,
+                      },
                     });
                   }}
                 />

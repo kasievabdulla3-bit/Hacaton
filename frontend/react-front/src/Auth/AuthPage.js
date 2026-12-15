@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./authPage.css";
 import bgImg from "../components/Content/images/mountain.jpg";
+
 export default function AuthPage({ initialMode = "login" }) {
   const navigate = useNavigate();
   const [isRegister, setIsRegister] = useState(initialMode === "register");
@@ -67,7 +68,16 @@ export default function AuthPage({ initialMode = "login" }) {
         throw new Error(data.detail || data.message || "Ошибка авторизации");
       }
 
-      localStorage.setItem("user", JSON.stringify(data));
+      // Сохраняем данные пользователя только после успешного ответа сервера
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          name: formData.name,
+          call_number: formData.call_number,
+          ...data,
+        })
+      );
+
       navigate("/");
     } catch (err) {
       setError(err.message || "Не удалось подключиться к серверу");
@@ -118,6 +128,7 @@ export default function AuthPage({ initialMode = "login" }) {
               required
             />
           </div>
+
           <div className="auth-field">
             <label>Пароль</label>
             <input
