@@ -9,7 +9,7 @@ function App() {
     <BrowserRouter>
     <Header />
         <Routes>
-          <Route path="/site" element={<Content />} />
+          <Route path="/" element={<Content />} />
           <Route path="/about" element={<About />} />
         </Routes>
     </BrowserRouter>

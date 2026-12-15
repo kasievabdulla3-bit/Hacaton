@@ -5,10 +5,10 @@ export default function Header() {
     <header>
         <div className='logo'>CaucasusTrails</div>
         <div className='nav'>
+
             <a>Главная</a>
             <a>В тренде</a>
             <a>Все места</a>
-            <a>Contact</a>
         </div>
         <div className='ex'>
             <p>Explore</p>
