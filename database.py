@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS events (
     category TEXT DEFAULT 'other',
     region TEXT NOT NULL,
     duration TIME DEFAULT '01:00:00'
+    image VARCHAR(255) DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS users (
