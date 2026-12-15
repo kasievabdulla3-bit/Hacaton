@@ -19,8 +19,8 @@ def csv_loader(path: str, path_date: str):
                         "image": row["image"].strip(),
                     }
 
-                    db.execute("""INSERT INTO events (title, description, price, category, region, duration)
-                               VALUES (:title, :description, :price, :category, :region, :duration)
+                    db.execute("""INSERT INTO events (title, description, price, category, region, duration, image)
+                               VALUES (:title, :description, :price, :category, :region, :duration, :image)
                     """, events)
                     count_event += 1
                 db.commit()
