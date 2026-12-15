@@ -30,7 +30,7 @@ class UserCreate(BaseModel):
     call_number: str
 
 class UserLogin(BaseModel):
-    name: str
+    call_number: str
     password: str
 
 class UserOut(BaseModel):
