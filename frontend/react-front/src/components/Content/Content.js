@@ -22,9 +22,9 @@ export default function Content() {
             <button className="child-btn" onClick={() => navigate("/nature")}>
               Природа
             </button>
-            <button className="child-btn" onClick={() => navigate("/")}>
-              Я не определился
-            </button>
+             <button className="child-btn" onClick={() => navigate("/all")}>
+    Я не определился
+  </button>
             <button className="child-btn" onClick={() => navigate("/cities")}>
               Города
             </button>
