@@ -1,6 +1,7 @@
 .category-page {
   min-height: 100vh;
   width: 100%;
+  
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -27,6 +28,7 @@
 
 .category-header {
   position: relative;
+  right: 20px;
   z-index: 1;
   width: 100%;
   display: flex;
