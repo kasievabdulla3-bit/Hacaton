@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import "../Content/content.css";
 import "./categorypage.css";
 import Card from "../Card/Card";
-import mountainImg from "../Content/images/mountain.jpg"; // добавьте в импорты сверху
 
+import mountainImg from "../Content/images/mountain.jpg";
 import natureImg from "../Content/images/vodopad.jpg";
 import cityImg from "../Content/images/city.jpg";
 
@@ -36,6 +36,12 @@ export default function CategoryPage({ category = "Все маршруты" }) {
   const isNature = category === "Природа" || category === "nature";
   const currentBg = isAll ? mountainImg : isNature ? natureImg : cityImg;
 
+  const currentSubtitle = isAll
+    ? "Все доступные туры и экскурсии по Кавказу"
+    : isNature
+    ? "Горы, водопады и ущелья Кавказа"
+    : "История, архитектура и гостеприимство кавказских городов";
+
   useEffect(() => {
     let isMounted = true;
 
@@ -44,10 +50,9 @@ export default function CategoryPage({ category = "Все маршруты" }) {
       setError(null);
 
       try {
-        const url =
-          category === "Все маршруты"
-            ? "http://localhost:8000/api/events"
-            : `http://localhost:8000/api/events?category=${encodeURIComponent(category)}`;
+        const url = isAll
+          ? "http://localhost:8000/api/events"
+          : `http://localhost:8000/api/events?category=${encodeURIComponent(category)}`;
 
         const response = await fetch(url);
         if (!response.ok) {
@@ -63,6 +68,13 @@ export default function CategoryPage({ category = "Все маршруты" }) {
           const formattedDate = formatEventDate(row.event_date);
           const freeSeats = Math.max(0, row.max_booking - row.booked);
 
+          // Формируем полный URL до картинки из поля row.image
+          const fullImgUrl = row.image
+            ? row.image.startsWith("http")
+              ? row.image
+              : `http://localhost:8000${row.image.startsWith("/") ? "" : "/"}${row.image}`
+            : null;
+
           if (!groupedMap.has(row.id)) {
             groupedMap.set(row.id, {
               id: row.id,
@@ -72,7 +84,7 @@ export default function CategoryPage({ category = "Все маршруты" }) {
               category: row.category,
               duration: formatDuration(row.duration),
               price: row.price,
-              image_url: row.image_url || null,
+              image_url: fullImgUrl,
               datesList: [
                 {
                   event_date_id: row.event_date_id,
@@ -95,7 +107,7 @@ export default function CategoryPage({ category = "Все маршруты" }) {
         if (isMounted) {
           console.error(err);
           setError(
-            "Не удалось загрузить туры. Проверьте подключение к серверу.",
+            "Не удалось загрузить туры. Проверьте подключение к серверу."
           );
         }
       } finally {
@@ -104,12 +116,14 @@ export default function CategoryPage({ category = "Все маршруты" }) {
         }
       }
     };
+
     fetchTours();
 
     return () => {
       isMounted = false;
     };
-  }, [category]);
+  }, [category, isAll]);
+
   return (
     <div
       className="category-page"
@@ -122,11 +136,7 @@ export default function CategoryPage({ category = "Все маршруты" }) {
           </button>
           <div className="category-heading">
             <h1 className="category-title">{category}</h1>
-            <p className="category-subtitle">
-              {isNature
-                ? "Горы, водопады и ущелья Кавказа"
-                : "История, архитектура и гостеприимство кавказских городов"}
-            </p>
+            <p className="category-subtitle">{currentSubtitle}</p>
           </div>
         </div>
 
@@ -163,7 +173,7 @@ export default function CategoryPage({ category = "Все маршруты" }) {
                   price={`${Number(tour.price).toLocaleString("ru-RU")} ₽`}
                   onBook={({ selectedDate }) => {
                     const savedUser = JSON.parse(
-                      localStorage.getItem("user") || "null",
+                      localStorage.getItem("user") || "null"
                     );
 
                     if (!savedUser) {
@@ -172,7 +182,7 @@ export default function CategoryPage({ category = "Все маршруты" }) {
                     }
 
                     const chosen = tour.datesList.find(
-                      (d) => d.label === selectedDate,
+                      (d) => d.label === selectedDate
                     );
                     navigate("/booking", {
                       state: {
